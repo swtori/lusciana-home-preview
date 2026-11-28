@@ -239,6 +239,14 @@
 
         .scale label:hover span { border-color: var(--accent-light); }
 
+        .scale label.na span {
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            font-size: 0.85rem;
+            padding: 0 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
         .scale input:checked + span {
             background: linear-gradient(45deg, var(--accent-color), var(--accent-light));
             border-color: transparent;
@@ -426,19 +434,19 @@
                 <h2><i class="fa-solid fa-users"></i><span data-fr="Ambiance et vie d'équipe" data-en="Atmosphere and team life"></span></h2>
 
                 <div class="q" data-required="ambiance">
-                    <span class="q-label"><span class="num">1.</span><span data-fr="L'ambiance générale dans l'équipe" data-en="The general atmosphere in the team"></span><span class="req">*</span></span>
+                    <span class="q-label"><span class="num">1.</span><span data-fr="L'ambiance dans l'équipe, d'après ce que tu as vu" data-en="The team atmosphere, from what you have seen"></span><span class="req">*</span></span>
                     <div class="scale" data-scale="ambiance" data-max="5"></div>
                     <textarea name="ambiance_commentaire" data-ph-fr="Un commentaire ? (facultatif)" data-ph-en="Any comment? (optional)"></textarea>
                 </div>
 
                 <div class="q" data-required="social">
-                    <span class="q-label"><span class="num">2.</span><span data-fr="Le côté social : liens avec les autres, entraide" data-en="The social side: bonds with others, mutual help"></span><span class="req">*</span></span>
+                    <span class="q-label"><span class="num">2.</span><span data-fr="Te sens-tu bien accueilli quand tu échanges avec les autres ?" data-en="Do you feel welcome when you talk with the others?"></span><span class="req">*</span></span>
                     <div class="scale" data-scale="social" data-max="5"></div>
                     <textarea name="social_commentaire" data-ph-fr="Un commentaire ? (facultatif)" data-ph-en="Any comment? (optional)"></textarea>
                 </div>
 
                 <div class="q" data-required="vie_equipe">
-                    <span class="q-label"><span class="num">3.</span><span data-fr="La vie dans l'équipe : organisation, règles, reconnaissance" data-en="Life in the team: organisation, rules, recognition"></span><span class="req">*</span></span>
+                    <span class="q-label"><span class="num">3.</span><span data-fr="L'organisation de l'équipe : règles, reconnaissance du travail" data-en="How the team is organised: rules, recognition of your work"></span><span class="req">*</span></span>
                     <div class="scale" data-scale="vie_equipe" data-max="5"></div>
                     <textarea name="vie_equipe_commentaire" data-ph-fr="Un commentaire ? (facultatif)" data-ph-en="Any comment? (optional)"></textarea>
                 </div>
@@ -461,11 +469,10 @@
                          data-labels-en="Less than 5 h|5 to 10 h|10 to 20 h|More than 20 h"></div>
                 </div>
 
-                <div class="q" data-required="charge">
-                    <span class="q-label"><span class="num">6.</span><span data-fr="Comment ressens-tu ta charge de travail ?" data-en="How do you feel about your workload?"></span><span class="req">*</span></span>
-                    <div class="choices" data-radio="charge" data-options="pas_assez|bien|trop"
-                         data-labels-fr="Pas assez de travail|C'est bien comme ça|Trop de travail"
-                         data-labels-en="Not enough work|It's just right|Too much work"></div>
+                <div class="q" data-required="gain_temps">
+                    <span class="q-label"><span class="num">6.</span><span data-fr="Ce que tu gagnes vaut-il le temps que tu passes sur une commission ?" data-en="Is what you earn worth the time you spend on a commission?"></span><span class="req">*</span></span>
+                    <div class="scale" data-scale="gain_temps" data-max="5" data-nolegend></div>
+                    <div class="scale-legend"><span data-fr="Pas du tout" data-en="Not at all"></span><span data-fr="Largement" data-en="Easily"></span></div>
                 </div>
 
                 <div class="q" data-required="prix_clients">
@@ -493,18 +500,20 @@
 
                 <div class="q" data-required="briefs">
                     <span class="q-label"><span class="num">10.</span><span data-fr="La clarté des briefs, des specs et du claim des commissions" data-en="How clear the briefs, specs and commission claims are"></span><span class="req">*</span></span>
+                    <p class="q-help" data-fr="En général : ça dépend souvent du client, précise en commentaire si besoin." data-en="In general: it often depends on the client, add a comment if needed."></p>
                     <div class="scale" data-scale="briefs" data-max="5"></div>
                     <textarea name="briefs_commentaire" data-ph-fr="Un commentaire ? (facultatif)" data-ph-en="Any comment? (optional)"></textarea>
                 </div>
 
                 <div class="q" data-required="communication">
                     <span class="q-label"><span class="num">11.</span><span data-fr="La communication avec les managers et les clients" data-en="Communication with managers and clients"></span><span class="req">*</span></span>
+                    <p class="q-help" data-fr="En moyenne : ça peut varier selon le manager et le client, dis-le en commentaire." data-en="On average: it can vary with the manager and the client, say so in a comment."></p>
                     <div class="scale" data-scale="communication" data-max="5"></div>
                     <textarea name="communication_commentaire" data-ph-fr="Un commentaire ? (facultatif)" data-ph-en="Any comment? (optional)"></textarea>
                 </div>
 
                 <div class="q" data-required="outils">
-                    <span class="q-label"><span class="num">12.</span><span data-fr="Les outils : luna.lusciana.fr, le bot, Axiom / WorldEdit, les schématiques" data-en="The tools: luna.lusciana.fr, the bot, Axiom / WorldEdit, schematics"></span><span class="req">*</span></span>
+                    <span class="q-label"><span class="num">12.</span><span data-fr="Les outils mis à ta disposition te suffisent-ils ? (luna.lusciana.fr, bot Discord, Axiom / WorldEdit, schématiques)" data-en="Are the tools you are given enough for you? (luna.lusciana.fr, Discord bot, Axiom / WorldEdit, schematics)"></span><span class="req">*</span></span>
                     <div class="scale" data-scale="outils" data-max="5"></div>
                     <textarea name="outils_commentaire" data-ph-fr="Un outil qui manque ou qui pose problème ? (facultatif)" data-ph-en="A missing or problematic tool? (optional)"></textarea>
                 </div>
@@ -521,12 +530,13 @@
                 <h2><i class="fa-solid fa-hand-sparkles"></i><span data-fr="S'impliquer" data-en="Getting involved"></span></h2>
 
                 <div class="q">
-                    <span class="q-label"><span class="num">14.</span><span data-fr="Aimerais-tu faire autre chose dans l'équipe ?" data-en="Would you like to do something else in the team?"></span></span>
+                    <span class="q-label"><span class="num">14.</span><span data-fr="Aimerais-tu aider l'équipe sur autre chose que le build ?" data-en="Would you like to help the team with something other than building?"></span></span>
                     <p class="q-help" data-fr="Plusieurs choix possibles" data-en="Several choices allowed"></p>
-                    <div class="choices" data-checkbox="envies" data-options="recrutement|tickets|reseaux|renders|terraforming|organics|interieurs|rien"
-                         data-labels-fr="Recrutement|Gestion des tickets|Réseaux sociaux|Renders|Terraforming|Organics|Intérieurs|Rien pour l'instant"
-                         data-labels-en="Recruitment|Ticket management|Social media|Renders|Terraforming|Organics|Interiors|Nothing for now"></div>
+                    <div class="choices" data-checkbox="envies" data-options="recrutement|tickets|reseaux|render_makers|com_interne|modpack|rien"
+                         data-labels-fr="Recrutement|Gestion des tickets|Réseaux sociaux|Relation avec les render makers|Communication interne|Modpack, bugs et outils|Rien pour l'instant"
+                         data-labels-en="Recruitment|Ticket management|Social media|Working with render makers|Internal communication|Modpack, bugs and tools|Nothing for now"></div>
                     <input type="text" name="envies_autre" style="margin-top:0.6rem" data-ph-fr="Autre chose ? (facultatif)" data-ph-en="Something else? (optional)">
+                    <input type="text" name="envies_contrepartie" style="margin-top:0.6rem" maxlength="300" data-ph-fr="Qu'attendrais-tu en échange ? (paiement, rôle… facultatif)" data-ph-en="What would you expect in return? (pay, role… optional)">
                 </div>
             </div>
 
@@ -591,6 +601,10 @@
             for (let i = min; i <= max; i++) {
                 el.insertAdjacentHTML('beforeend',
                     `<label><input type="radio" name="${name}" value="${i}"><span>${i}</span></label>`);
+            }
+            if (max === 5) {
+                el.insertAdjacentHTML('beforeend',
+                    `<label class="na"><input type="radio" name="${name}" value="na"><span data-fr="Pas concerné / je ne sais pas" data-en="Not concerned / don't know"></span></label>`);
             }
             if (max === 5 && !("nolegend" in el.dataset) && !el.nextElementSibling?.classList.contains('scale-legend')) {
                 el.insertAdjacentHTML('afterend',
@@ -666,7 +680,7 @@
             const answers = { langue: lang, envies: [] };
             for (const [key, value] of new FormData(form).entries()) {
                 if (key === 'envies') answers.envies.push(value);
-                else if (form.querySelector(`[data-scale="${key}"]`)) answers[key] = Number(value);
+                else if (form.querySelector(`[data-scale="${key}"]`)) answers[key] = value === 'na' ? 'na' : Number(value);
                 else answers[key] = String(value).trim();
             }
 
