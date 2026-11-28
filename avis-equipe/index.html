@@ -578,8 +578,10 @@
         <div class="section thanks" id="thanks">
             <i class="fa-solid fa-circle-check"></i>
             <h2 data-fr="Merci !" data-en="Thank you!"></h2>
-            <p data-fr="Tes réponses ont bien été prises en compte. Un résumé des résultats et les actions décidées seront partagés avec l'équipe."
+            <p id="thanks-text" data-fr="Tes réponses ont bien été prises en compte. Un résumé des résultats et les actions décidées seront partagés avec l'équipe."
                data-en="Your answers have been recorded. A summary of the results and the actions decided will be shared with the team."></p>
+            <p id="already-text" hidden data-fr="Tu as déjà répondu à ce questionnaire : une seule réponse par personne. Un résumé des résultats sera partagé avec l'équipe."
+               data-en="You have already answered this survey: one answer per person. A summary of the results will be shared with the team."></p>
         </div>
     </main>
 
@@ -591,6 +593,7 @@
         const API_URL = location.hostname === 'admin.lusciana.fr'
             ? '/api/team-feedback'
             : 'https://admin.lusciana.fr/api/team-feedback';
+        const DONE_KEY = 'lusciana-avis-equipe-2026-12';
         let lang = 'fr';
 
         // Échelles de notes
@@ -693,6 +696,10 @@
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(answers)
                 });
+                if (res.status === 409) {
+                    showDone(true);
+                    return;
+                }
                 if (!res.ok) {
                     const data = await res.json().catch(() => ({}));
                     throw new Error(data.message || ('HTTP ' + res.status));
@@ -705,11 +712,21 @@
                 return;
             }
 
+            showDone(false);
+        });
+
+        function showDone(already) {
+            try { localStorage.setItem(DONE_KEY, '1'); } catch (e) { /* stockage indisponible */ }
+            document.getElementById('thanks-text').hidden = already;
+            document.getElementById('already-text').hidden = !already;
             form.style.display = 'none';
             document.querySelector('.progress').style.display = 'none';
             document.getElementById('thanks').style.display = 'block';
             window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
+        }
+
+        // Déjà répondu depuis ce navigateur : on l'affiche tout de suite (le serveur bloque de toute façon par IP).
+        try { if (localStorage.getItem(DONE_KEY)) showDone(true); } catch (e) { /* stockage indisponible */ }
     </script>
 </body>
 </html>
