@@ -420,7 +420,7 @@
             <p data-fr="Ce questionnaire va nous aider à améliorer la vie dans l'équipe Lusciana. Il n'y a pas de bonne ou de mauvaise réponse. Une fois la date limite passée, nous partagerons avec toute l'équipe un résumé qui respecte l'anonymat, et nous prendrons des actions concrètes. Signale-nous toute situation déplaisante (paiement, briefs, communication…) : cela nous permettra de nous améliorer."
                data-en="This survey will help us improve life in the Lusciana team. There are no right or wrong answers. Once the deadline has passed, we'll share a summary with the whole team that respects anonymity, and we'll take concrete actions. Tell us about anything unpleasant (pay, briefs, communication…): it will help us improve."></p>
             <div class="badges">
-                <span class="badge"><i class="fa-solid fa-user"></i><span data-fr="Avec ton pseudo" data-en="With your username"></span></span>
+                <span class="badge"><i class="fa-solid fa-user-secret"></i><span data-fr="Anonyme" data-en="Anonymous"></span></span>
                 <span class="badge"><i class="fa-regular fa-clock"></i><span data-fr="5 minutes" data-en="5 minutes"></span></span>
                 <span class="badge"><i class="fa-solid fa-list-check"></i><span data-fr="17 questions" data-en="17 questions"></span></span>
             </div>
@@ -431,9 +431,10 @@
         <form id="survey" novalidate>
             <!-- 0. Pseudo -->
             <div class="section">
-                <div class="q" data-required="pseudo">
-                    <span class="q-label"><span class="num">1.</span><span data-fr="Quel est ton pseudo ?" data-en="What is your username?"></span><span class="req">*</span></span>
-                    <input type="text" name="pseudo" maxlength="40" data-ph-fr="Pseudo Discord ou Minecraft" data-ph-en="Discord or Minecraft username">
+                <div class="q">
+                    <span class="q-label"><span class="num">1.</span><span data-fr="Quel est ton pseudo Discord ?" data-en="What is your Discord username?"></span></span>
+                    <p class="q-help" data-fr="Laisse vide pour rester anonyme." data-en="Leave empty to stay anonymous."></p>
+                    <input type="text" name="pseudo" maxlength="40" data-ph-fr="Pseudo Discord" data-ph-en="Discord username">
                 </div>
             </div>
 
