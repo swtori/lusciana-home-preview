@@ -419,34 +419,44 @@
             <h1 data-fr="Ton avis sur l'équipe" data-en="Your feedback on the team"></h1>
             <p data-fr="Ce questionnaire nous aide à améliorer la vie dans l'équipe Lusciana. Réponds franchement : il n'y a pas de bonne ou de mauvaise réponse."
                data-en="This survey helps us improve life in the Lusciana team. Be honest: there are no right or wrong answers."></p>
+            <p data-fr="Ce qu'on fera de tes réponses : après la date limite, on partage un résumé avec toute l'équipe et 2 ou 3 actions concrètes, avec une date. Un point qui ressort mal (paiement, briefs, communication…) devient une tâche pour les managers. Si tu veux aider sur autre chose que le build, on revient vers toi. Et on refera le questionnaire dans environ 3 mois pour voir si ça a changé."
+               data-en="What we'll do with your answers: after the deadline, we share a summary with the whole team and 2 or 3 concrete actions, with a date. Anything that scores badly (pay, briefs, communication…) becomes a task for the managers. If you want to help with something other than building, we'll get back to you. And we'll run the survey again in about 3 months to see what changed."></p>
             <div class="badges">
-                <span class="badge"><i class="fa-solid fa-user-secret"></i><span data-fr="Anonyme" data-en="Anonymous"></span></span>
+                <span class="badge"><i class="fa-solid fa-user"></i><span data-fr="Avec ton pseudo" data-en="With your username"></span></span>
                 <span class="badge"><i class="fa-regular fa-clock"></i><span data-fr="5 minutes" data-en="5 minutes"></span></span>
-                <span class="badge"><i class="fa-solid fa-list-check"></i><span data-fr="16 questions" data-en="16 questions"></span></span>
+                <span class="badge"><i class="fa-solid fa-list-check"></i><span data-fr="17 questions" data-en="17 questions"></span></span>
             </div>
         </section>
 
         <div class="progress"><span id="progress-bar"></span></div>
 
         <form id="survey" novalidate>
+            <!-- 0. Pseudo -->
+            <div class="section">
+                <div class="q" data-required="pseudo">
+                    <span class="q-label"><span class="num">1.</span><span data-fr="Quel est ton pseudo ?" data-en="What is your username?"></span><span class="req">*</span></span>
+                    <input type="text" name="pseudo" maxlength="40" data-ph-fr="Pseudo Discord ou Minecraft" data-ph-en="Discord or Minecraft username">
+                </div>
+            </div>
+
             <!-- 1. Ambiance et vie d'équipe -->
             <div class="section">
                 <h2><i class="fa-solid fa-users"></i><span data-fr="Ambiance et vie d'équipe" data-en="Atmosphere and team life"></span></h2>
 
                 <div class="q" data-required="ambiance">
-                    <span class="q-label"><span class="num">1.</span><span data-fr="L'ambiance dans l'équipe, d'après ce que tu as vu" data-en="The team atmosphere, from what you have seen"></span><span class="req">*</span></span>
+                    <span class="q-label"><span class="num">2.</span><span data-fr="Comment trouves-tu l'ambiance dans l'équipe, d'après ce que tu as vu ?" data-en="How do you find the team atmosphere, from what you have seen?"></span><span class="req">*</span></span>
                     <div class="scale" data-scale="ambiance" data-max="5"></div>
                     <textarea name="ambiance_commentaire" data-ph-fr="Un commentaire ? (facultatif)" data-ph-en="Any comment? (optional)"></textarea>
                 </div>
 
                 <div class="q" data-required="social">
-                    <span class="q-label"><span class="num">2.</span><span data-fr="Te sens-tu bien accueilli quand tu échanges avec les autres ?" data-en="Do you feel welcome when you talk with the others?"></span><span class="req">*</span></span>
+                    <span class="q-label"><span class="num">3.</span><span data-fr="Te sens-tu bien accueilli quand tu échanges avec les autres ?" data-en="Do you feel welcome when you talk with the others?"></span><span class="req">*</span></span>
                     <div class="scale" data-scale="social" data-max="5"></div>
                     <textarea name="social_commentaire" data-ph-fr="Un commentaire ? (facultatif)" data-ph-en="Any comment? (optional)"></textarea>
                 </div>
 
                 <div class="q" data-required="vie_equipe">
-                    <span class="q-label"><span class="num">3.</span><span data-fr="L'organisation de l'équipe : règles, reconnaissance du travail" data-en="How the team is organised: rules, recognition of your work"></span><span class="req">*</span></span>
+                    <span class="q-label"><span class="num">4.</span><span data-fr="L'équipe est-elle bien organisée (règles claires, travail reconnu) ?" data-en="Is the team well organised (clear rules, work recognised)?"></span><span class="req">*</span></span>
                     <div class="scale" data-scale="vie_equipe" data-max="5"></div>
                     <textarea name="vie_equipe_commentaire" data-ph-fr="Un commentaire ? (facultatif)" data-ph-en="Any comment? (optional)"></textarea>
                 </div>
@@ -457,38 +467,38 @@
                 <h2><i class="fa-solid fa-coins"></i><span data-fr="Commissions et rémunération" data-en="Commissions and pay"></span></h2>
 
                 <div class="q" data-required="volume_commissions">
-                    <span class="q-label"><span class="num">4.</span><span data-fr="As-tu assez de commissions ?" data-en="Do you get enough commissions?"></span><span class="req">*</span></span>
+                    <span class="q-label"><span class="num">5.</span><span data-fr="As-tu assez de commissions ?" data-en="Do you get enough commissions?"></span><span class="req">*</span></span>
                     <div class="scale" data-scale="volume_commissions" data-max="5"></div>
                     <textarea name="volume_commentaire" data-ph-fr="Un commentaire ? (facultatif)" data-ph-en="Any comment? (optional)"></textarea>
                 </div>
 
                 <div class="q" data-required="disponibilite">
-                    <span class="q-label"><span class="num">5.</span><span data-fr="Combien d'heures par semaine peux-tu consacrer à Lusciana ?" data-en="How many hours per week can you give to Lusciana?"></span><span class="req">*</span></span>
+                    <span class="q-label"><span class="num">6.</span><span data-fr="Combien d'heures par semaine peux-tu consacrer à Lusciana ?" data-en="How many hours per week can you give to Lusciana?"></span><span class="req">*</span></span>
                     <div class="choices" data-radio="disponibilite" data-options="lt5|5-10|10-20|gt20"
                          data-labels-fr="Moins de 5 h|5 à 10 h|10 à 20 h|Plus de 20 h"
                          data-labels-en="Less than 5 h|5 to 10 h|10 to 20 h|More than 20 h"></div>
                 </div>
 
                 <div class="q" data-required="gain_temps">
-                    <span class="q-label"><span class="num">6.</span><span data-fr="Ce que tu gagnes vaut-il le temps que tu passes sur une commission ?" data-en="Is what you earn worth the time you spend on a commission?"></span><span class="req">*</span></span>
+                    <span class="q-label"><span class="num">7.</span><span data-fr="Ce que tu gagnes vaut-il le temps que tu passes sur une commission ?" data-en="Is what you earn worth the time you spend on a commission?"></span><span class="req">*</span></span>
                     <div class="scale" data-scale="gain_temps" data-max="5" data-nolegend></div>
                     <div class="scale-legend"><span data-fr="Pas du tout" data-en="Not at all"></span><span data-fr="Largement" data-en="Easily"></span></div>
                 </div>
 
                 <div class="q" data-required="prix_clients">
-                    <span class="q-label"><span class="num">7.</span><span data-fr="Les prix demandés aux clients te semblent-ils justes ?" data-en="Do the prices charged to clients seem fair to you?"></span><span class="req">*</span></span>
+                    <span class="q-label"><span class="num">8.</span><span data-fr="Les prix demandés aux clients te semblent-ils justes ?" data-en="Do the prices charged to clients seem fair to you?"></span><span class="req">*</span></span>
                     <p class="q-help" data-fr="1 = beaucoup trop bas, 5 = bien placés" data-en="1 = far too low, 5 = well set"></p>
                     <div class="scale" data-scale="prix_clients" data-max="5" data-nolegend></div>
                 </div>
 
                 <div class="q" data-required="part_builder">
-                    <span class="q-label"><span class="num">8.</span><span data-fr="Ta part sur les commissions te convient-elle ?" data-en="Are you happy with your share of the commissions?"></span><span class="req">*</span></span>
+                    <span class="q-label"><span class="num">9.</span><span data-fr="Ta part sur les commissions te convient-elle ?" data-en="Are you happy with your share of the commissions?"></span><span class="req">*</span></span>
                     <div class="scale" data-scale="part_builder" data-max="5"></div>
                     <textarea name="prix_commentaire" data-ph-fr="Un commentaire sur les prix ou ta part ? (facultatif)" data-ph-en="Any comment on prices or your share? (optional)"></textarea>
                 </div>
 
                 <div class="q" data-required="delai_paiement">
-                    <span class="q-label"><span class="num">9.</span><span data-fr="Le délai pour être payé après une commission" data-en="How long it takes to get paid after a commission"></span><span class="req">*</span></span>
+                    <span class="q-label"><span class="num">10.</span><span data-fr="Es-tu payé assez vite après une commission ?" data-en="Do you get paid quickly enough after a commission?"></span><span class="req">*</span></span>
                     <div class="scale" data-scale="delai_paiement" data-max="5"></div>
                     <textarea name="paiement_commentaire" data-ph-fr="Un commentaire ? (facultatif)" data-ph-en="Any comment? (optional)"></textarea>
                 </div>
@@ -499,27 +509,27 @@
                 <h2><i class="fa-solid fa-hammer"></i><span data-fr="Travail au quotidien" data-en="Day-to-day work"></span></h2>
 
                 <div class="q" data-required="briefs">
-                    <span class="q-label"><span class="num">10.</span><span data-fr="La clarté des briefs, des specs et du claim des commissions" data-en="How clear the briefs, specs and commission claims are"></span><span class="req">*</span></span>
+                    <span class="q-label"><span class="num">11.</span><span data-fr="Les briefs, les specs et le claim des commissions sont-ils clairs ?" data-en="Are the briefs, specs and commission claims clear?"></span><span class="req">*</span></span>
                     <p class="q-help" data-fr="En général : ça dépend souvent du client, précise en commentaire si besoin." data-en="In general: it often depends on the client, add a comment if needed."></p>
                     <div class="scale" data-scale="briefs" data-max="5"></div>
                     <textarea name="briefs_commentaire" data-ph-fr="Un commentaire ? (facultatif)" data-ph-en="Any comment? (optional)"></textarea>
                 </div>
 
                 <div class="q" data-required="communication">
-                    <span class="q-label"><span class="num">11.</span><span data-fr="La communication avec les managers et les clients" data-en="Communication with managers and clients"></span><span class="req">*</span></span>
+                    <span class="q-label"><span class="num">12.</span><span data-fr="La communication avec les managers et les clients se passe-t-elle bien ?" data-en="Does communication with managers and clients go well?"></span><span class="req">*</span></span>
                     <p class="q-help" data-fr="En moyenne : ça peut varier selon le manager et le client, dis-le en commentaire." data-en="On average: it can vary with the manager and the client, say so in a comment."></p>
                     <div class="scale" data-scale="communication" data-max="5"></div>
                     <textarea name="communication_commentaire" data-ph-fr="Un commentaire ? (facultatif)" data-ph-en="Any comment? (optional)"></textarea>
                 </div>
 
                 <div class="q" data-required="outils">
-                    <span class="q-label"><span class="num">12.</span><span data-fr="Les outils mis à ta disposition te suffisent-ils ? (luna.lusciana.fr, bot Discord, Axiom / WorldEdit, schématiques)" data-en="Are the tools you are given enough for you? (luna.lusciana.fr, Discord bot, Axiom / WorldEdit, schematics)"></span><span class="req">*</span></span>
+                    <span class="q-label"><span class="num">13.</span><span data-fr="Les outils mis à ta disposition te suffisent-ils ? (luna.lusciana.fr, bot Discord, Axiom / WorldEdit, schématiques)" data-en="Are the tools you are given enough for you? (luna.lusciana.fr, Discord bot, Axiom / WorldEdit, schematics)"></span><span class="req">*</span></span>
                     <div class="scale" data-scale="outils" data-max="5"></div>
                     <textarea name="outils_commentaire" data-ph-fr="Un outil qui manque ou qui pose problème ? (facultatif)" data-ph-en="A missing or problematic tool? (optional)"></textarea>
                 </div>
 
                 <div class="q" data-required="progression">
-                    <span class="q-label"><span class="num">13.</span><span data-fr="Ta progression : nouveaux styles, plus de responsabilités" data-en="Your progression: new styles, more responsibilities"></span><span class="req">*</span></span>
+                    <span class="q-label"><span class="num">14.</span><span data-fr="As-tu l'impression de progresser (nouveaux styles, plus de responsabilités) ?" data-en="Do you feel you are progressing (new styles, more responsibilities)?"></span><span class="req">*</span></span>
                     <div class="scale" data-scale="progression" data-max="5"></div>
                     <textarea name="progression_commentaire" data-ph-fr="Un commentaire ? (facultatif)" data-ph-en="Any comment? (optional)"></textarea>
                 </div>
@@ -530,7 +540,7 @@
                 <h2><i class="fa-solid fa-hand-sparkles"></i><span data-fr="S'impliquer" data-en="Getting involved"></span></h2>
 
                 <div class="q">
-                    <span class="q-label"><span class="num">14.</span><span data-fr="Aimerais-tu aider l'équipe sur autre chose que le build ?" data-en="Would you like to help the team with something other than building?"></span></span>
+                    <span class="q-label"><span class="num">15.</span><span data-fr="Aimerais-tu aider l'équipe sur autre chose que le build ?" data-en="Would you like to help the team with something other than building?"></span></span>
                     <p class="q-help" data-fr="Plusieurs choix possibles" data-en="Several choices allowed"></p>
                     <div class="choices" data-checkbox="envies" data-options="recrutement|tickets|reseaux|render_makers|com_interne|modpack|rien"
                          data-labels-fr="Recrutement|Gestion des tickets|Réseaux sociaux|Relation avec les render makers|Communication interne|Modpack, bugs et outils|Rien pour l'instant"
@@ -545,24 +555,19 @@
                 <h2><i class="fa-solid fa-star"></i><span data-fr="Bilan" data-en="Wrap-up"></span></h2>
 
                 <div class="q" data-required="recommandation">
-                    <span class="q-label"><span class="num">15.</span><span data-fr="Recommanderais-tu Lusciana à un ami builder ?" data-en="Would you recommend Lusciana to a builder friend?"></span><span class="req">*</span></span>
+                    <span class="q-label"><span class="num">16.</span><span data-fr="Recommanderais-tu Lusciana à un ami builder ?" data-en="Would you recommend Lusciana to a builder friend?"></span><span class="req">*</span></span>
                     <div class="scale" data-scale="recommandation" data-min="0" data-max="10"></div>
                     <div class="scale-legend wide"><span data-fr="Pas du tout" data-en="Not at all"></span><span data-fr="Sans hésiter" data-en="Without hesitation"></span></div>
                 </div>
 
                 <div class="q">
-                    <span class="q-label"><span class="num">16.</span><span data-fr="Une chose à garder, une chose à changer" data-en="One thing to keep, one thing to change"></span></span>
+                    <span class="q-label"><span class="num">17.</span><span data-fr="Qu'est-ce qu'on doit garder, et qu'est-ce qu'on doit changer ?" data-en="What should we keep, and what should we change?"></span></span>
                     <div class="two-col">
                         <textarea name="a_garder" data-ph-fr="À garder…" data-ph-en="To keep…"></textarea>
                         <textarea name="a_changer" data-ph-fr="À changer…" data-ph-en="To change…"></textarea>
                     </div>
                 </div>
 
-                <div class="q">
-                    <span class="q-label"><span data-fr="Ton pseudo (facultatif)" data-en="Your username (optional)"></span></span>
-                    <p class="q-help" data-fr="Laisse vide pour rester anonyme." data-en="Leave empty to stay anonymous."></p>
-                    <input type="text" name="pseudo" maxlength="40" data-ph-fr="Pseudo" data-ph-en="Username">
-                </div>
             </div>
 
             <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
@@ -646,7 +651,10 @@
         const requiredBlocks = [...document.querySelectorAll('[data-required]')];
 
         function isAnswered(block) {
-            return !!form.querySelector(`input[name="${block.dataset.required}"]:checked`);
+            const name = block.dataset.required;
+            const text = form.querySelector(`input[type="text"][name="${name}"]`);
+            if (text) return text.value.trim().length > 0;
+            return !!form.querySelector(`input[name="${name}"]:checked`);
         }
 
         function updateProgress() {
@@ -663,6 +671,13 @@
                     if ((e.target.value === 'rien') !== (c.value === 'rien')) c.checked = false;
                 });
             }
+            updateProgress();
+        });
+
+        form.addEventListener('input', e => {
+            if (e.target.name !== 'pseudo') return;
+            const block = e.target.closest('[data-required]');
+            if (block && isAnswered(block)) block.classList.remove('invalid');
             updateProgress();
         });
 
